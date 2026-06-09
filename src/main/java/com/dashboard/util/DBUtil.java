@@ -13,14 +13,14 @@ public class DBUtil {
         return DriverManager.getConnection(DB_URL);
     }
 
-    public static void initializeDatabase() {
-        String sql = "CREATE TABLE IF NOT EXISTS equipment_log ("
+    public static void initializeDB() {
+        String sql = "CREATE TABLE IF NOT EXISTS equipment_logs ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                + "device_id TEXT NOT NULL, "
-                + "event_type TEXT NOT NULL, "
+                + "device_id TEXT, "
+                + "event_type TEXT, "
                 + "description TEXT, "
-                + "severity TEXT, "
-                + "timestamp DATETIME DEFAULT CURRENT_TIMESTAMP"
+                + "severity TEXT NOT NULL CHECK(severity IN ('LOW','MEDIUM','HIGH','CRITICAL')), "
+                + "timestamp TEXT"
                 + ");";
 
         try (Connection conn = getConnection();
