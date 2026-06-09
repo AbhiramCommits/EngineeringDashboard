@@ -9,9 +9,9 @@ public class SessionManager {
     private static final SessionManager INSTANCE = new SessionManager();
 
     private String currentUser;
-    private Role currentRole;
+    private Role currentRole = Role.VIEWER;
 
-    private SessionManager() {
+    SessionManager() {
     }
 
     public static SessionManager getInstance() {
