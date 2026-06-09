@@ -1,5 +1,6 @@
-com/dashboard/dao/EquipmentLogDAO.class
 com/dashboard/util/DBUtil.class
-com/dashboard/model/EquipmentLog.class
 com/dashboard/controller/BaseController.class
 com/dashboard/App.class
+com/dashboard/dao/EquipmentLogDAO.class
+com/dashboard/model/EquipmentLog.class
+com/dashboard/controller/DashboardController.class

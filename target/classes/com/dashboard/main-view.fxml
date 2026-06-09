@@ -1,12 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" spacing="10.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
-    <Label text="Dashboard Loading..."/>
-</VBox>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.dashboard.controller.DashboardController">
+
+    <top>
+        <VBox>
+            <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #2c3e50; -fx-padding: 12;">
+                <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white;"
+                       text="Equipment Log Dashboard"/>
+                <padding>
+                    <Insets bottom="6.0" left="12.0" right="12.0" top="6.0"/>
+                </padding>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #ecf0f1; -fx-padding: 8;">
+                <Label text="Filter:"/>
+                <TextField fx:id="filterField" prefWidth="180" promptText="Filter by Device ID"/>
+                <Label text="Severity:"/>
+                <ComboBox fx:id="severityFilter" prefWidth="120"/>
+                <Button fx:id="addLogButton" style="-fx-background-color: #27ae60; -fx-text-fill: white;" text="Add Log"/>
+                <Button fx:id="deleteSelectedButton" style="-fx-background-color: #e74c3c; -fx-text-fill: white;"
+                        text="Delete Selected"/>
+                <padding>
+                    <Insets bottom="6.0" left="12.0" right="12.0" top="6.0"/>
+                </padding>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="logTable">
+            <columns>
+                <TableColumn fx:id="idColumn" minWidth="60" prefWidth="60" text="ID"/>
+                <TableColumn fx:id="deviceIdColumn" minWidth="120" prefWidth="120" text="Device ID"/>
+                <TableColumn fx:id="eventTypeColumn" minWidth="120" prefWidth="120" text="Event Type"/>
+                <TableColumn fx:id="descriptionColumn" minWidth="200" prefWidth="200" text="Description"/>
+                <TableColumn fx:id="severityColumn" minWidth="90" prefWidth="90" text="Severity"/>
+                <TableColumn fx:id="timestampColumn" minWidth="160" prefWidth="160" text="Timestamp"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" style="-fx-background-color: #ecf0f1;">
+            <Label fx:id="statusLabel" text="Ready">
+                <padding>
+                    <Insets bottom="4.0" left="12.0" right="12.0" top="4.0"/>
+                </padding>
+            </Label>
+        </HBox>
+    </bottom>
+
+</BorderPane>

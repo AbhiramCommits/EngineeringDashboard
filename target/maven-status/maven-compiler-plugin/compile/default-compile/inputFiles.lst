@@ -1,5 +1,6 @@
 /Users/abhiramkasireddi/EngineeringDashboard/src/main/java/com/dashboard/App.java
 /Users/abhiramkasireddi/EngineeringDashboard/src/main/java/com/dashboard/controller/BaseController.java
+/Users/abhiramkasireddi/EngineeringDashboard/src/main/java/com/dashboard/controller/DashboardController.java
 /Users/abhiramkasireddi/EngineeringDashboard/src/main/java/com/dashboard/dao/EquipmentLogDAO.java
 /Users/abhiramkasireddi/EngineeringDashboard/src/main/java/com/dashboard/model/EquipmentLog.java
 /Users/abhiramkasireddi/EngineeringDashboard/src/main/java/com/dashboard/util/DBUtil.java
